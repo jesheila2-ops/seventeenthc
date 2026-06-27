@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="seventeenth.css">
+
+<style>
+/* ── Floral PNG overlays beside the letter card ── */
+.letter-floral-png {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+/* Baby's breath — upper RIGHT, hangs off the top-right corner */
+.letter-floral-png--tl {
+  width: 180px;
+  height: 180px;
+  top: -55px;
+  right: -75px;
+  left: auto;
+  transform: rotate(-15deg);
+}
+
+/* Carnation — lower LEFT, mostly outside with a little peeking inside */
+.letter-floral-png--bl {
+  width: 140px;
+  height: 140px;
+  bottom: -65px;
+  left: -105px;
+  transform: rotate(-10deg);
+}
+
+@media (max-width: 480px) {
+  .letter-floral-png--tl { width: 120px; height: 120px; top: -38px; right: -50px; left: auto; }
+  .letter-floral-png--bl { width: 100px; height: 100px; bottom: -45px; left: -72px; }
+}
+@media (max-width: 400px) {
+  .letter-floral-png--tl { width: 95px; height: 95px; top: -28px; right: -38px; left: auto; }
+  .letter-floral-png--bl { width: 80px; height: 80px; bottom: -36px; left: -56px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =================================================================
+     PAGE 1 — ENVELOPE
+     ================================================================= -->
+<section id="page-envelope" class="page active">
+  <div class="scene" id="scene">
+    <h1 class="title">You got a mail!</h1>
+    <div class="envelope-wrap" id="envelope" title="Click to open">
+      <svg class="envelope-svg" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--envelope-light)"/>
+            <stop offset="100%" stop-color="var(--envelope-dark)"/>
+          </linearGradient>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c4316e"/>
+            <stop offset="100%" stop-color="var(--envelope-dark)"/>
+          </linearGradient>
+          <radialGradient id="goldGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="var(--gold-light)"/>
+            <stop offset="55%" stop-color="var(--gold-mid)"/>
+            <stop offset="100%" stop-color="var(--gold-dark)"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="388" height="248" rx="6" fill="url(#bodyGrad)" stroke="var(--envelope-edge)" stroke-width="3"/>
+        <polygon points="6,6 200,150 394,6" fill="url(#flapGrad)" stroke="var(--envelope-edge)" stroke-width="2.5" opacity="0.9"/>
+        <polygon points="6,254 100,254 6,190" fill="var(--envelope-edge)" opacity="0.35"/>
+        <polygon points="394,254 300,254 394,190" fill="var(--envelope-edge)" opacity="0.35"/>
+        <g class="seal">
+          <circle cx="200" cy="150" r="42" fill="url(#goldGrad)" stroke="var(--gold-dark)" stroke-width="2"/>
+          <circle cx="200" cy="150" r="42" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"/>
+          <circle cx="160" cy="178" r="6" fill="var(--gold-mid)"/>
+          <circle cx="238" cy="120" r="5" fill="var(--gold-light)" opacity="0.6"/>
+          <g stroke="#6b4612" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M200 130 L200 172"/>
+            <path d="M200 138 C190 134 184 126 184 118"/>
+            <path d="M200 138 C210 134 216 126 216 118"/>
+            <path d="M200 150 C192 147 187 140 187 133"/>
+            <path d="M200 150 C208 147 213 140 213 133"/>
+            <path d="M200 162 C194 160 190 155 190 149"/>
+            <path d="M200 162 C206 160 210 155 210 149"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- =================================================================
+     PAGE 2 — LETTER
+     ================================================================= -->
+<section id="page-letter" class="page">
+  <div class="letter-stage">
+    <div class="petal-field" aria-hidden="true" id="petals"></div>
+
+    <!-- ✿ FLORAL CORNER DECORATIONS — letter page ✿ -->
+    <!-- Top-left: purple baby's breath cluster -->
+    <svg class="letter-floral letter-floral--tl" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <!-- stems -->
+      <g fill="none" stroke="#7a6e9a" stroke-width="1.2" stroke-linecap="round">
+        <path d="M10 150 C 30 120 50 100 80 70"/>
+        <path d="M10 150 C 35 115 60 95 90 60"/>
+        <path d="M10 150 C 25 125 40 110 60 90"/>
+        <path d="M25 150 C 45 125 65 105 95 75"/>
+        <path d="M15 150 C 50 110 75 85 110 55"/>
+        <!-- branch sprigs -->
+        <path d="M40 120 C 35 110 32 100 38 93"/>
+        <path d="M55 105 C 50 95 52 85 60 80"/>
+        <path d="M70 90  C 65 82 68 72 76 68"/>
+        <path d="M85 75  C 80 67 83 57 91 53"/>
+        <path d="M50 115 C 58 108 68 108 74 103"/>
+        <path d="M67 100 C 75 93 85 93 91 88"/>
+      </g>
+      <!-- baby's breath tiny blossoms (purple) -->
+      <g>
+        <!-- cluster 1 near top-right -->
+        <circle cx="80" cy="68" r="2.8" fill="#9b7fc7"/>
+        <circle cx="86" cy="62" r="2.4" fill="#b89de0"/>
+        <circle cx="76" cy="60" r="2.2" fill="#7f5cb5"/>
+        <circle cx="83" cy="72" r="2" fill="#c4aee8"/>
+        <circle cx="91" cy="58" r="2.5" fill="#9b7fc7"/>
+        <!-- cluster 2 mid -->
+        <circle cx="60" cy="88" r="2.6" fill="#7f5cb5"/>
+        <circle cx="67" cy="83" r="2.3" fill="#9b7fc7"/>
+        <circle cx="54" cy="84" r="2"   fill="#b89de0"/>
+        <circle cx="63" cy="93" r="2.2" fill="#c4aee8"/>
+        <!-- cluster 3 lower -->
+        <circle cx="40" cy="110" r="2.5" fill="#9b7fc7"/>
+        <circle cx="47" cy="104" r="2.2" fill="#b89de0"/>
+        <circle cx="34" cy="107" r="2"   fill="#7f5cb5"/>
+        <circle cx="43" cy="116" r="1.8" fill="#c4aee8"/>
+        <!-- scatter -->
+        <circle cx="74" cy="100" r="2"   fill="#9b7fc7"/>
+        <circle cx="91" cy="85"  r="2.2" fill="#b89de0"/>
+        <circle cx="108" cy="52" r="2.5" fill="#7f5cb5"/>
+        <circle cx="113" cy="58" r="2"   fill="#c4aee8"/>
+        <circle cx="100" cy="68" r="2.3" fill="#9b7fc7"/>
+        <circle cx="98"  cy="78" r="2"   fill="#b89de0"/>
+      </g>
+      <!-- carnation top-right corner -->
+      <g transform="translate(108, 32) rotate(-10)">
+        <!-- petals layered -->
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(40)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(80)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#ba6db3" opacity="0.85" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(160)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(200)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#ba6db3" opacity="0.85" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(280)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(320)"/>
+        <!-- frilled petal edges -->
+        <circle cx="0" cy="0" r="5" fill="#e8b0e0" opacity="0.7"/>
+        <circle cx="0" cy="0" r="3" fill="#f2cced" opacity="0.8"/>
+      </g>
+      <!-- small carnation bud mid-left -->
+      <g transform="translate(50, 118) rotate(20)">
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#c97bbf" opacity="0.85"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#d48ec9" opacity="0.8" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#ba6db3" opacity="0.8" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#d48ec9" opacity="0.8" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#c97bbf" opacity="0.85" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#ba6db3" opacity="0.8" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="3" fill="#f2cced" opacity="0.75"/>
+      </g>
+      <!-- leaves -->
+      <g fill="#6b8e6a" opacity="0.8">
+        <ellipse cx="95" cy="74" rx="7"   ry="2.8" transform="rotate(-30 95 74)"/>
+        <ellipse cx="70" cy="95" rx="6.5" ry="2.5" transform="rotate(-20 70 95)"/>
+        <ellipse cx="48" cy="115" rx="6"  ry="2.4" transform="rotate(-10 48 115)"/>
+        <ellipse cx="78" cy="68" rx="5"   ry="2"   transform="rotate(15 78 68)"/>
+      </g>
+    </svg>
+
+    <!-- Bottom-right: matching floral corner (mirrored) -->
+    <svg class="letter-floral letter-floral--br" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <!-- mirror of top-left -->
+      <g fill="none" stroke="#7a6e9a" stroke-width="1.2" stroke-linecap="round">
+        <path d="M10 150 C 30 120 50 100 80 70"/>
+        <path d="M10 150 C 35 115 60 95 90 60"/>
+        <path d="M10 150 C 25 125 40 110 60 90"/>
+        <path d="M25 150 C 45 125 65 105 95 75"/>
+        <path d="M15 150 C 50 110 75 85 110 55"/>
+        <path d="M40 120 C 35 110 32 100 38 93"/>
+        <path d="M55 105 C 50 95 52 85 60 80"/>
+        <path d="M70 90  C 65 82 68 72 76 68"/>
+        <path d="M85 75  C 80 67 83 57 91 53"/>
+        <path d="M50 115 C 58 108 68 108 74 103"/>
+        <path d="M67 100 C 75 93 85 93 91 88"/>
+      </g>
+      <g>
+        <circle cx="80" cy="68" r="2.8" fill="#9b7fc7"/>
+        <circle cx="86" cy="62" r="2.4" fill="#b89de0"/>
+        <circle cx="76" cy="60" r="2.2" fill="#7f5cb5"/>
+        <circle cx="83" cy="72" r="2"   fill="#c4aee8"/>
+        <circle cx="91" cy="58" r="2.5" fill="#9b7fc7"/>
+        <circle cx="60" cy="88" r="2.6" fill="#7f5cb5"/>
+        <circle cx="67" cy="83" r="2.3" fill="#9b7fc7"/>
+        <circle cx="54" cy="84" r="2"   fill="#b89de0"/>
+        <circle cx="63" cy="93" r="2.2" fill="#c4aee8"/>
+        <circle cx="40" cy="110" r="2.5" fill="#9b7fc7"/>
+        <circle cx="47" cy="104" r="2.2" fill="#b89de0"/>
+        <circle cx="34" cy="107" r="2"   fill="#7f5cb5"/>
+        <circle cx="43" cy="116" r="1.8" fill="#c4aee8"/>
+        <circle cx="74" cy="100" r="2"   fill="#9b7fc7"/>
+        <circle cx="91" cy="85"  r="2.2" fill="#b89de0"/>
+        <circle cx="108" cy="52" r="2.5" fill="#7f5cb5"/>
+        <circle cx="113" cy="58" r="2"   fill="#c4aee8"/>
+        <circle cx="100" cy="68" r="2.3" fill="#9b7fc7"/>
+        <circle cx="98"  cy="78" r="2"   fill="#b89de0"/>
+      </g>
+      <g transform="translate(108, 32) rotate(-10)">
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(40)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(80)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#ba6db3" opacity="0.85" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(160)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(200)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#ba6db3" opacity="0.85" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#d48ec9" opacity="0.85" transform="rotate(280)"/>
+        <ellipse cx="0" cy="-9" rx="5.5" ry="9"   fill="#c97bbf" opacity="0.9" transform="rotate(320)"/>
+        <circle cx="0" cy="0" r="5" fill="#e8b0e0" opacity="0.7"/>
+        <circle cx="0" cy="0" r="3" fill="#f2cced" opacity="0.8"/>
+      </g>
+      <g transform="translate(50, 118) rotate(20)">
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#c97bbf" opacity="0.85"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#d48ec9" opacity="0.8" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#ba6db3" opacity="0.8" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#d48ec9" opacity="0.8" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#c97bbf" opacity="0.85" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-5.5" rx="3.5" ry="5.5" fill="#ba6db3" opacity="0.8" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="3" fill="#f2cced" opacity="0.75"/>
+      </g>
+      <g fill="#6b8e6a" opacity="0.8">
+        <ellipse cx="95" cy="74" rx="7"   ry="2.8" transform="rotate(-30 95 74)"/>
+        <ellipse cx="70" cy="95" rx="6.5" ry="2.5" transform="rotate(-20 70 95)"/>
+        <ellipse cx="48" cy="115" rx="6"  ry="2.4" transform="rotate(-10 48 115)"/>
+        <ellipse cx="78" cy="68" rx="5"   ry="2"   transform="rotate(15 78 68)"/>
+      </g>
+    </svg>
+
+    <main class="letter-wrap">
+      <article class="letter-card" style="overflow: visible;">
+        <span class="washi washi--tl"></span>
+        <span class="washi washi--br"></span>
+
+        <svg class="sprig sprig--tl" viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="#6b8e5a" stroke-width="1.6" stroke-linecap="round">
+            <path d="M10 95 C 30 70, 55 55, 95 30" />
+            <path d="M30 80 C 25 70, 22 62, 25 55" />
+            <path d="M55 60 C 50 50, 50 42, 55 35" />
+          </g>
+          <g fill="#7ea36a">
+            <ellipse cx="28" cy="74" rx="6"   ry="3"   transform="rotate(-30 28 74)" />
+            <ellipse cx="42" cy="66" rx="7"   ry="3.2" transform="rotate(-25 42 66)" />
+            <ellipse cx="58" cy="55" rx="6"   ry="3"   transform="rotate(-20 58 55)" />
+            <ellipse cx="74" cy="45" rx="6.5" ry="3"   transform="rotate(-15 74 45)" />
+          </g>
+          <g transform="translate(92 32)">
+            <g fill="#d98ca0">
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(72)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(144)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(216)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(288)" />
+            </g>
+            <circle r="1.8" fill="#f6d28a" />
+          </g>
+        </svg>
+
+        <svg class="sprig sprig--br" viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="#6b8e5a" stroke-width="1.6" stroke-linecap="round">
+            <path d="M10 95 C 30 70, 55 55, 95 30" />
+            <path d="M30 80 C 25 70, 22 62, 25 55" />
+          </g>
+          <g fill="#7ea36a">
+            <ellipse cx="42" cy="66" rx="7"   ry="3.2" transform="rotate(-25 42 66)" />
+            <ellipse cx="58" cy="55" rx="6"   ry="3"   transform="rotate(-20 58 55)" />
+          </g>
+          <g transform="translate(92 32)">
+            <g fill="#d98ca0">
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(72)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(144)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(216)" />
+              <ellipse cx="0" cy="-3.5" rx="2.2" ry="3.2" transform="rotate(288)" />
+            </g>
+            <circle r="1.8" fill="#f6d28a" />
+          </g>
+        </svg>
+
+        <!-- ============================================================
+             ✿ PNG FLORAL IMAGES — beside the letter card
+             ============================================================ -->
+        <!-- Upper-left: baby's breath bouquet -->
+        <img
+          src="baby_breathh-removebg-preview.png"
+          alt=""
+          aria-hidden="true"
+          class="letter-floral-png letter-floral-png--tl"
+        >
+        <!-- Lower-left: carnation -->
+        <img
+          src="carnation-removebg-preview.png"
+          alt=""
+          aria-hidden="true"
+          class="letter-floral-png letter-floral-png--bl"
+        >
+
+        <header>
+          <p class="letter-eyebrow">a little note · for you</p>
+          <h1 class="letter-title">to my gorgeous honey 💜</h1>
+          <div class="letter-rule" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>
+            <span></span>
+          </div>
+        </header>
+
+        <div class="letter-body-wrap">
+          <div class="letter-body">
+            <p><span class="dropcap">H</span>ello. My gorgeous honey! Happy 7th Monthsarry. I want to say.. Thank you for everything for always understanding kahit sobrang sipat ko you always understand sa'kin sa rs natin kahit ang dami kong naging mali pinili mo akong tanggapin kahit may mga bad side ako tinanggap mo kung ano personality ko kahit may pagiging sipat ako pinili mo akong intindihin,</p>
+            <p>Thank you for always loving me. Thank you for always making effort and time sa'kin, kahit pagod ka sa school and work mo palagi mo ako pinaglalaanan ng oras. Thank you for always remembering sa mga simple detail and always caring for me.</p>
+            <p>I'm so thankful to have you, minsan kahit ang dami kong mali at hindi ako perfect girlfriend palagi mo pinaparamdam na walang kulang sa'kin na sobra ako. I'm so lucky to have you, palagi mong pinaparamdam na may kakampi ako.</p>
+            <p>From the bottom of my heart baby I just want you to know how much I love you. Thank you for being my safe place, my laughter on sad days, constant support and my daily motivation. Every little thing you do, every word you say, makes me fall inlove with you even more. You make my world brighter, my heart fuller of love just for you, and my days better just by being you.</p>
+            <p>I know I always say it and I hope you know I truly mean it, whenever you feel you are not enough, you are enough, you're perfect in my eyes.</p>
+            <p>No matter what happen just remember you're my sweet girl and I always love you through anything and everything, you're my soulmate, my other half, my best friend and my girlfriend all in one. Words cannot explain how much I appreciate you and care for you.</p>
+            <p>Hindi man ako perkpektong tao pero sigurado akong tamang pagmamahal mapaparamdam ko sa'yo, deserve mo maging masaya, deserve mo maramdaman may peace of mind at sisiguraduhin kong mararamdaman mong may safe place ka sa nakakapagod na mundo palagi akong willing maging kakampi at pahinga mo.</p>
+            <p>Alam ko at alam natin pareho na madami pa tayong haharapin na pagsubok may mga away na minsan na papangunahan ng galit at ng inis kaya nag kakaroon ng pride sa mga argument na minsan hinaharap natin, pero sa lahat ng away at misunderstanding natin palagi mong tatandaan na magiging kakampi mo ako.</p>
+            <p>Sa paglipas ng oras at araw mananatili ako sa tabi mo susuportahan ka sa lahat ng pangarap mo sasamahan ka kahit may struggle na dumating sa'yo at sa rs natin. Isa ako sa magiging masaya kapag naging teacher at lawyer ka na.</p>
+            <p>I'm so proud of you, my gorgeous darling! Sa lahat ng achievement mo mapa grades man and mga goals na natatamasa mo isa ako sa masaya at pumapalakpak dahil alam kong pinaghirapan at palagi mo binibigyan ng focus at pagod ang lahat ng 'yon.</p>
+            <p>Magbubunga den lahat magiging successful ka, at ako gagawin ko lahat sisipagan ko para ma-build natin yung plan natin in the future na masayang family. Aalagaan ko kayo ng magiging dalawang anak natin, I'm pretty sure na hindi ka mahihirapan at hindi tayo ma-stress sa financial.</p>
+            <p>Kaya please, alagaan mo sarili mo lalo na ngayon wala pa ako sa tabi mo, hindi pa kita maalagaan physical. Yung always pagsakit ng ulo mo alam kong nahihirapan ka dahil d'yan kaya please always take your vitamins, wag kang sipat okay? Mag-iingat ka always kapag nasa labas ka. Kumain always on time, don't skip any meals. Always drink a lot of water.</p>
+            <p>Lalo na malapit na ulit school mo alam kong mas magiging busy ka n'yan, and don't worry about me kahit maging busy ka or 30mins or 1hr lang tayo mag usap okay sa'kin yon basta mag-focus ka sa pag-aaral mo at gusto ko makapag pahinga ka ng maayos kahit sobrang liit nalang ng magiging sleep mo na naman n'yan.</p>
+            <p>Palagi kong sinasabi sa'yo, kahit maging busy ka sa acads mo hindi ako mapapagod o susuko hintayin ka lalo na naiintindihan ko yan before ko pasukin buhay mo alam kong may pangarap at priorities kana, hindi ako mag hahanap ng iba hindi ko hahanapin sa iba yung iniisip mo, hihintayin lang kita at mamahalin ng sobra-sobra kasama mo ako sa paglaban mo sa pag-aaral mo.</p>
+            <p>Alam mong sobrang proud ako sa'yo ako pa din nag iisang number one fan mo, hindi lang sa pag kanta mo, fan mo din ako sa lahat ng laban mong hinaharap at magagawang lagpasan lahat kasama mo ako hindi kita susukuan, lalaban natin 'to hanggang sa dulo.</p>
+            <p class="signoff">Mahal na mahal kita araw araw, ikaw lang magiging lagi at palagi. Ikaw ang panalangin at palaging hihilingin. Happy 7th Monthsarry sa'tin stay strong lang sa'ting dalawa at sa rs natin. Thank you so much, my dearest gorgeous honey! I miss you so bad! I'll take care of you, my precious wife. Soon magkikita na tayo, at papakasalan kita. I love you, my faith kong maganda! 💋 <span class="signoff-heart">💜💜💜</span></p>
+          </div>
+        </div>
+
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <g fill="#fff3da" opacity=".9">
+              <circle cx="20" cy="11" r="4" />
+              <circle cx="29" cy="20" r="4" />
+              <circle cx="20" cy="29" r="4" />
+              <circle cx="11" cy="20" r="4" />
+              <circle cx="20" cy="20" r="3.5" fill="#b88a2a" />
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <div class="nav-row">
+        <button type="button" class="next-pill" onclick="showPage('page-envelope')">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>go back</span>
+        </button>
+        <button type="button" class="next-pill" onclick="showPage('page-memory')">
+          <span>turn the page</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </main>
+  </div>
+</section>
+
+
+<!-- =================================================================
+     PAGE 3 — MEMORY GRID
+     ================================================================= -->
+<section id="page-memory" class="page page-memory">
+
+  <!-- ✿ FLORAL CORNER DECORATIONS — memory page ✿ -->
+  <svg class="mem-floral mem-floral--tl" viewBox="0 0 180 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- stems -->
+    <g fill="none" stroke="#7a6e9a" stroke-width="1.4" stroke-linecap="round">
+      <path d="M5 175 C 30 140 60 110 100 75"/>
+      <path d="M5 175 C 40 135 75 105 115 68"/>
+      <path d="M5 175 C 20 150 40 130 70 105"/>
+      <path d="M20 175 C 50 140 80 115 120 82"/>
+      <path d="M5 175 C 55 125 90 95 130 58"/>
+      <path d="M45 140 C 38 128 35 115 42 105"/>
+      <path d="M65 118 C 58 106 60 93 68 86"/>
+      <path d="M88 96  C 82 85 86 72 95 66"/>
+      <path d="M110 75 C 103 64 107 52 116 47"/>
+      <path d="M60 125 C 72 117 85 117 93 110"/>
+      <path d="M82 103 C 94 95 107 95 115 88"/>
+    </g>
+    <!-- baby's breath blossoms -->
+    <g>
+      <circle cx="100" cy="73" r="3.2" fill="#9b7fc7"/>
+      <circle cx="108" cy="65" r="2.8" fill="#b89de0"/>
+      <circle cx="94"  cy="66" r="2.6" fill="#7f5cb5"/>
+      <circle cx="105" cy="79" r="2.4" fill="#c4aee8"/>
+      <circle cx="114" cy="60" r="3"   fill="#9b7fc7"/>
+      <circle cx="120" cy="70" r="2.5" fill="#b89de0"/>
+      <circle cx="92"  cy="80" r="2.2" fill="#7f5cb5"/>
+      <circle cx="75"  cy="93" r="3"   fill="#9b7fc7"/>
+      <circle cx="83"  cy="86" r="2.6" fill="#b89de0"/>
+      <circle cx="68"  cy="89" r="2.4" fill="#7f5cb5"/>
+      <circle cx="79"  cy="100" r="2.6" fill="#c4aee8"/>
+      <circle cx="91"  cy="102" r="2.2" fill="#9b7fc7"/>
+      <circle cx="115" cy="85" r="2.5" fill="#b89de0"/>
+      <circle cx="50"  cy="118" r="3"   fill="#9b7fc7"/>
+      <circle cx="60"  cy="110" r="2.6" fill="#b89de0"/>
+      <circle cx="43"  cy="114" r="2.4" fill="#7f5cb5"/>
+      <circle cx="55"  cy="125" r="2.2" fill="#c4aee8"/>
+      <circle cx="130" cy="55" r="3"   fill="#7f5cb5"/>
+      <circle cx="136" cy="63" r="2.5" fill="#c4aee8"/>
+      <circle cx="122" cy="80" r="2.4" fill="#9b7fc7"/>
+      <circle cx="108" cy="92" r="2.2" fill="#b89de0"/>
+      <circle cx="70"  cy="108" r="2"  fill="#c4aee8"/>
+    </g>
+    <!-- large carnation -->
+    <g transform="translate(130, 34) rotate(-8)">
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(36)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(108)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(252)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(288)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(324)"/>
+      <circle cx="0" cy="0" r="6" fill="#e8b0e0" opacity="0.75"/>
+      <circle cx="0" cy="0" r="3.5" fill="#f2cced" opacity="0.85"/>
+    </g>
+    <!-- medium carnation -->
+    <g transform="translate(62, 122) rotate(15)">
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#ba6db3" opacity="0.85" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#ba6db3" opacity="0.85" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9" transform="rotate(315)"/>
+      <circle cx="0" cy="0" r="4" fill="#e8b0e0" opacity="0.7"/>
+      <circle cx="0" cy="0" r="2.5" fill="#f2cced" opacity="0.8"/>
+    </g>
+    <!-- small carnation bud -->
+    <g transform="translate(95, 97) rotate(-5)">
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#c97bbf" opacity="0.85"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#d48ec9" opacity="0.8" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#ba6db3" opacity="0.8" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#d48ec9" opacity="0.8" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#c97bbf" opacity="0.85" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#ba6db3" opacity="0.8" transform="rotate(300)"/>
+      <circle cx="0" cy="0" r="2.5" fill="#f2cced" opacity="0.75"/>
+    </g>
+    <!-- leaves -->
+    <g fill="#6b8e6a" opacity="0.8">
+      <ellipse cx="115" cy="80" rx="8"  ry="3"   transform="rotate(-30 115 80)"/>
+      <ellipse cx="88"  cy="100" rx="7" ry="2.8" transform="rotate(-20 88 100)"/>
+      <ellipse cx="58"  cy="122" rx="6.5" ry="2.5" transform="rotate(-10 58 122)"/>
+      <ellipse cx="100" cy="72" rx="6"  ry="2.2" transform="rotate(15 100 72)"/>
+      <ellipse cx="122" cy="62" rx="5"  ry="2"   transform="rotate(-35 122 62)"/>
+    </g>
+  </svg>
+
+  <!-- bottom-right mirror -->
+  <svg class="mem-floral mem-floral--br" viewBox="0 0 180 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#7a6e9a" stroke-width="1.4" stroke-linecap="round">
+      <path d="M5 175 C 30 140 60 110 100 75"/>
+      <path d="M5 175 C 40 135 75 105 115 68"/>
+      <path d="M5 175 C 20 150 40 130 70 105"/>
+      <path d="M20 175 C 50 140 80 115 120 82"/>
+      <path d="M5 175 C 55 125 90 95 130 58"/>
+      <path d="M45 140 C 38 128 35 115 42 105"/>
+      <path d="M65 118 C 58 106 60 93 68 86"/>
+      <path d="M88 96  C 82 85 86 72 95 66"/>
+      <path d="M110 75 C 103 64 107 52 116 47"/>
+      <path d="M60 125 C 72 117 85 117 93 110"/>
+      <path d="M82 103 C 94 95 107 95 115 88"/>
+    </g>
+    <g>
+      <circle cx="100" cy="73" r="3.2" fill="#9b7fc7"/>
+      <circle cx="108" cy="65" r="2.8" fill="#b89de0"/>
+      <circle cx="94"  cy="66" r="2.6" fill="#7f5cb5"/>
+      <circle cx="105" cy="79" r="2.4" fill="#c4aee8"/>
+      <circle cx="114" cy="60" r="3"   fill="#9b7fc7"/>
+      <circle cx="120" cy="70" r="2.5" fill="#b89de0"/>
+      <circle cx="92"  cy="80" r="2.2" fill="#7f5cb5"/>
+      <circle cx="75"  cy="93" r="3"   fill="#9b7fc7"/>
+      <circle cx="83"  cy="86" r="2.6" fill="#b89de0"/>
+      <circle cx="68"  cy="89" r="2.4" fill="#7f5cb5"/>
+      <circle cx="79"  cy="100" r="2.6" fill="#c4aee8"/>
+      <circle cx="91"  cy="102" r="2.2" fill="#9b7fc7"/>
+      <circle cx="115" cy="85" r="2.5" fill="#b89de0"/>
+      <circle cx="50"  cy="118" r="3"   fill="#9b7fc7"/>
+      <circle cx="60"  cy="110" r="2.6" fill="#b89de0"/>
+      <circle cx="43"  cy="114" r="2.4" fill="#7f5cb5"/>
+      <circle cx="55"  cy="125" r="2.2" fill="#c4aee8"/>
+      <circle cx="130" cy="55" r="3"   fill="#7f5cb5"/>
+      <circle cx="136" cy="63" r="2.5" fill="#c4aee8"/>
+      <circle cx="122" cy="80" r="2.4" fill="#9b7fc7"/>
+      <circle cx="108" cy="92" r="2.2" fill="#b89de0"/>
+      <circle cx="70"  cy="108" r="2"  fill="#c4aee8"/>
+    </g>
+    <g transform="translate(130, 34) rotate(-8)">
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(36)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(108)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#d48ec9" opacity="0.85" transform="rotate(252)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#c97bbf" opacity="0.9" transform="rotate(288)"/>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11"   fill="#ba6db3" opacity="0.85" transform="rotate(324)"/>
+      <circle cx="0" cy="0" r="6" fill="#e8b0e0" opacity="0.75"/>
+      <circle cx="0" cy="0" r="3.5" fill="#f2cced" opacity="0.85"/>
+    </g>
+    <g transform="translate(62, 122) rotate(15)">
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#ba6db3" opacity="0.85" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#ba6db3" opacity="0.85" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#d48ec9" opacity="0.85" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-7" rx="4.5" ry="7"   fill="#c97bbf" opacity="0.9" transform="rotate(315)"/>
+      <circle cx="0" cy="0" r="4" fill="#e8b0e0" opacity="0.7"/>
+      <circle cx="0" cy="0" r="2.5" fill="#f2cced" opacity="0.8"/>
+    </g>
+    <g transform="translate(95, 97) rotate(-5)">
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#c97bbf" opacity="0.85"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#d48ec9" opacity="0.8" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#ba6db3" opacity="0.8" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#d48ec9" opacity="0.8" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#c97bbf" opacity="0.85" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="5"   fill="#ba6db3" opacity="0.8" transform="rotate(300)"/>
+      <circle cx="0" cy="0" r="2.5" fill="#f2cced" opacity="0.75"/>
+    </g>
+    <g fill="#6b8e6a" opacity="0.8">
+      <ellipse cx="115" cy="80" rx="8"  ry="3"   transform="rotate(-30 115 80)"/>
+      <ellipse cx="88"  cy="100" rx="7" ry="2.8" transform="rotate(-20 88 100)"/>
+      <ellipse cx="58"  cy="122" rx="6.5" ry="2.5" transform="rotate(-10 58 122)"/>
+      <ellipse cx="100" cy="72" rx="6"  ry="2.2" transform="rotate(15 100 72)"/>
+      <ellipse cx="122" cy="62" rx="5"  ry="2"   transform="rotate(-35 122 62)"/>
+    </g>
+  </svg>
+
+  <h1 class="memory-title">Our Moments Together ♥</h1>
+
+  <div class="memory-grid">
+    <div class="polaroid p1"><img src="171.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p2"><img src="172.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p3"><img src="173.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p4"><img src="174.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p5"><img src="175.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p6"><img src="176.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p7"><img src="177.jpg" alt=""><span>♡</span></div>
+    <div class="polaroid p8"><img src="178.jpg" alt=""><span>♡</span></div>
+  </div>
+
+  <div class="btn-group">
+    <button class="back-btn" type="button" onclick="showPage('page-letter')">← Back to Letter</button>
+    <button class="back-btn" type="button" onclick="showPage('page-reasons')">Next →</button>
+  </div>
+
+</section>
+
+
+<!-- =================================================================
+     PAGE 4 — REASONS WHY I LOVE YOU
+     ================================================================= -->
+<section id="page-reasons" class="page page-reasons">
+  <h1 class="reasons-title">Reasons why i love you</h1>
+  <div class="reasons-layout">
+    <div class="reasons-col left">
+      <div class="reason-card">I love you because you always know how to make me smile, even on my hardest days.</div>
+      <div class="reason-card">I love you because your love makes me feel safe, valued, and appreciated.</div>
+      <div class="reason-card">I love you because you stay patient and understanding with me.</div>
+    </div>
+    <div class="flower-frame">
+      <img src="tulips.png" alt="flowers">
+    </div>
+    <div class="reasons-col right">
+      <div class="reason-card">I love you because being with you makes my heart the happiest it has ever been.</div>
+      <div class="reason-card">I love you because you make my life brighter just by being a part of it.</div>
+      <div class="reason-card">I love you because you believe in me, even when I struggle to believe in myself.</div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn" type="button" onclick="showPage('page-memory')">← Back</button>
+    <button class="nav-btn" type="button" onclick="showPage('page-anothermonth')">Next →</button>
+  </div>
+</section>
+
+
+<!-- =================================================================
+     PAGE 5 — TO MORE MONTHS WITH YOU
+     ================================================================= -->
+<section id="page-anothermonth" class="page page-anothermonth">
+<div class="hearts-bg">
+  <span class="float-heart" style="left:8%;  animation-delay:0s;   font-size:0.8rem;">♡</span>
+  <span class="float-heart" style="left:22%; animation-delay:1.2s; font-size:1.1rem;">♡</span>
+  <span class="float-heart" style="left:40%; animation-delay:2.4s; font-size:0.7rem;">♡</span>
+  <span class="float-heart" style="left:60%; animation-delay:0.8s; font-size:1rem;">♡</span>
+  <span class="float-heart" style="left:75%; animation-delay:1.9s; font-size:0.9rem;">♡</span>
+  <span class="float-heart" style="left:88%; animation-delay:3.1s; font-size:0.75rem;">♡</span>
+</div>
+<div class="deco-bow">🎀</div>
+  <div class="deco-star">⭐</div>
+  <div class="deco-heart">❤️</div>
+  <div class="deco-snoopy">🐶</div>
+  <h1 class="another-title">To More Months With You ♥</h1>
+  <div class="photo-row">
+    <div class="polaroid p1"><img src="17tm1.jpg" alt=""></div>
+    <div class="polaroid p2"><img src="174.jpg" alt=""></div>
+    <div class="polaroid p3"><img src="178.jpg" alt=""></div>
+    <div class="polaroid p4"><img src="17tm4.jpg" alt=""></div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn" type="button" onclick="showPage('page-reasons')">← Back</button>
+    <button class="nav-btn" type="button" onclick="showPage('page-songforyou')">Next →</button>
+  </div>
+</section>
+
+
+<!-- =================================================================
+     PAGE 6 — SONG FOR YOU
+     ================================================================= -->
+<section id="page-songforyou" class="page page-songforyou">
+  <div class="stars" id="stars"></div>
+  <div class="deco-flower">🌺🌺</div>
+  <h1 class="song-title">Song for you</h1>
+  <div class="tablet-frame">
+    <div class="tablet-screen">
+      <div id="songPlayerWrap">
+        <div id="songPlayer"></div>
+      </div>
+      <div id="songFallback" class="song-fallback" hidden>
+        <a id="songFallbackLink" class="song-fallback-btn"
+           href="https://www.youtube.com/watch?v=ptkkWb8aIbM"
+           target="_blank" rel="noopener">
+          ▶ Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn" type="button" onclick="showPage('page-anothermonth')">← Back</button>
+    <button class="nav-btn" type="button" onclick="showPage('page-finalpage')">Next →</button>
+  </div>
+</section>
+
+
+<!-- =================================================================
+     PAGE 7 — FINAL PAGE
+     ================================================================= -->
+<section id="page-finalpage" class="page page-finalpage">
+  <div class="bg"><img src="" alt=""></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <h1 class="final-title">Happy Monthsary,<br>My Love!</h1>
+    <button class="nav-btn final-back-btn" type="button" onclick="showPage('page-songforyou')">← Back</button>
+  </div>
+</section>
+
+
+<!-- Shared audio + music toggle -->
+<audio id="bgMusic" loop>
+  <source src="ilysb.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" title="Toggle music">♪</button>
+
+<script src="seventeenth.js"></script>
+</body>
+</html>
